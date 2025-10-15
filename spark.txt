@@ -1,0 +1,22 @@
+sudo apt-get install scala
+sudo apt install openjdk-8-jdk -y
+sudo tar -xzf spark-3.5.3-bin-hadoop3.tgz
+sudo mv spark-3.5.3-bin-hadoop3 /usr/local/spark
+cd ..
+nano ~/.bashrc
+
+export SPARK_HOME=/usr/local/spark
+export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin
+export JAVA_HOME=/usr/local/jvm/java-8-openjdk-amd64
+
+source ~/.bashrc
+
+create a text file in Downloads/input.txt
+cd Downloads
+echo "">input.txt
+
+spark-shell
+val input=sc.textFile("Downloads/input.txt")
+val count=input.flatMap(line=>line.split(" ")).map(word=>(word,1)).reduceByKey(_+_)
+count.collect().foreach(println)
+
